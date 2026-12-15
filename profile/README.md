@@ -25,7 +25,7 @@ Data infrastructure and analytics for **North Orange County Community College Di
 
 | Repo | Description | Stack |
 |------|-------------|-------|
-| [**nocccd-scff**](https://github.com/nocccd-data/nocccd-scff) | Student Centered Funding Formula — loads the CCCCO SCFF and COCI release files into `DWH`, where the SCFF Validation workbooks in `nocccd-tableau` read them | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?logo=oracle&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) |
+| [**nocccd-scff**](https://github.com/nocccd-data/nocccd-scff) | Student Centered Funding Formula — loads the CCCCO SCFF and COCI release files and the non-term reference files (FirstsRef, StuIDRef, StuBasic) into `DWH`, where the SCFF Validation workbooks in `nocccd-tableau` read the SCFF files; the reference files are for nocccd-edw's SCFF models | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?logo=oracle&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) |
 | [**nocccd-nsc**](https://github.com/nocccd-data/nocccd-nsc) | National Student Clearinghouse (NSC) StudentTracker — builds the submission file from Banner, exchanges files with NSC over SFTP, and loads the return into `DWH` | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?logo=oracle&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) |
 | [**nocccd-ge**](https://github.com/nocccd-data/nocccd-ge) | Gainful Employment (FVT/GE) annual reporting — loads the campuses' NSC cohort files into `DWH`, fills in the financial amounts from Banner, and exports the files for upload back to NSC | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?logo=oracle&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=white) |
 | [**nocccd-k16**](https://github.com/nocccd-data/nocccd-k16) | K-16 grant reporting — queries Banner and builds a headless Excel pivot dashboard from scratch (no template, no Excel app) | ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Oracle](https://img.shields.io/badge/Oracle-F80000?logo=oracle&logoColor=white) ![Pandas](https://img.shields.io/badge/Pandas-150458?logo=pandas&logoColor=white) ![Excel](https://img.shields.io/badge/Excel-217346?logo=microsoftexcel&logoColor=white) |
@@ -37,7 +37,7 @@ Data infrastructure and analytics for **North Orange County Community College Di
 flowchart LR
     subgraph SRC["Sources"]
         Banner[("Banner SIS<br/>REPT")]
-        CCCCO["CCCCO SCFF<br/>release files"]
+        CCCCO["CCCCO SCFF and<br/>reference files"]
         Qualtrics["Qualtrics<br/>survey exports"]
         NSCsvc["National Student<br/>Clearinghouse"]
     end
