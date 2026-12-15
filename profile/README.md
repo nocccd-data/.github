@@ -69,8 +69,9 @@ flowchart LR
     Banner --> TabRefresh
     DWH --> TabRefresh
     TabRefresh -->|Hyper| TC
+    TabRefresh -->|"SCFF Validation"| XL
 
-    Banner --> K16["nocccd-k16"] --> XL["Excel workbooks"]
+    Banner --> K16["nocccd-k16"] --> XL["Workbooks<br/>Excel, packaged Tableau"]
     Banner --> C320["nocccd-320"] --> XL
 
     style Banner fill:#F80000,color:#fff
@@ -92,7 +93,7 @@ flowchart LR
 - **Banner** is read from the REPT reporting database; DWHDB reaches it over a database link.
 - **`EDW_PROD`** is rebuilt every night by dbt (`nocccd-edw`), run by FlexIt. `EDW_DEV` holds the same build for user testing before production.
 - **`DWH`** is the shared warehouse schema: views, materialized views and refresh jobs from `nocccd-sql`, and the tables the SCFF, NSC and GE loaders write.
-- **Tableau Cloud** cannot reach the on-premises database, so the Streamlit pipeline and the Tableau refresh scripts build Hyper extracts locally and publish them. The Streamlit app reads those extracts and never queries Oracle.
+- **Tableau Cloud** cannot reach the on-premises database, so the Streamlit pipeline and the Tableau refresh scripts build Hyper extracts locally and publish them. The Streamlit app reads those extracts and never queries Oracle. The SCFF Validation workbooks are the exception: they are built as packaged Tableau workbooks and shared as files, not published.
 - The daily Streamlit and Tableau refreshes run on an always-on district Windows workstation, after the nightly dbt build.
 
 ## Tech Stack
