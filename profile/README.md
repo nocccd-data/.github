@@ -69,9 +69,9 @@ flowchart LR
     Banner --> TabRefresh
     DWH --> TabRefresh
     TabRefresh -->|Hyper| TC
-    TabRefresh -->|"SCFF Validation"| XL
+    TabRefresh --> SCFFWB["SCFF Validation<br/>packaged workbooks"]
 
-    Banner --> K16["nocccd-k16"] --> XL["Workbooks<br/>Excel, packaged Tableau"]
+    Banner --> K16["nocccd-k16"] --> XL["Excel workbooks"]
     Banner --> C320["nocccd-320"] --> XL
 
     style Banner fill:#F80000,color:#fff
@@ -80,6 +80,7 @@ flowchart LR
     style FlexIt fill:#2496ED,color:#fff
     style TC fill:#E97627,color:#fff
     style TabRefresh fill:#E97627,color:#fff
+    style SCFFWB fill:#E97627,color:#fff
     style Pipe fill:#FF4B4B,color:#fff
     style App fill:#FF4B4B,color:#fff
     style K16 fill:#217346,color:#fff
